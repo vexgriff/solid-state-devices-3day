@@ -674,7 +674,7 @@
     }
     svg += text(547, 200, isProg ? 'Program ("0"): 전자 주입 → V_T ↑' : 'Erase ("1"): 전자 방출 → V_T ↓', { 'text-anchor': 'middle', fill: isProg ? 'var(--color-electron)' : 'var(--color-positive)', 'font-size': 9.8, 'font-weight': 800 });
     svg += text(547, 224, '• 전원 꺼도 전하 유지 (10년+)', { 'text-anchor': 'middle', fill: 'var(--color-positive)', 'font-size': 9.5, 'font-weight': 700 });
-    svg += text(547, 248, '• 3D V-NAND (200~300단 적층)', { 'text-anchor': 'middle', fill: 'var(--color-text-sub)', 'font-size': 9.4, 'font-weight': 700 });
+    svg += text(547, 248, '• 3D V-NAND (300~400단+ 적층)', { 'text-anchor': 'middle', fill: 'var(--color-text-sub)', 'font-size': 9.4, 'font-weight': 700 });
 
     // === BOTTOM FULL-WIDTH PANEL: Flash V_T Shift Readout Curve (y=286..428) ===
     svg += el('rect', { x: 10, y: 286, width: 640, height: 142, rx: 9, fill: 'var(--color-svg-panel)', stroke: 'var(--border-subtle)', 'stroke-width': 1 });
@@ -770,7 +770,7 @@
               <li class="bullet-item"><strong>6T SRAM:</strong> 2개의 CMOS 인버터를 맞물려(Latch) 전원이 켜진 동안 데이터를 초고속 유지하나, 6개 TR이 필요해 면적이 크다.</li>
               <li class="bullet-item accent-fermi"><strong>1T1C DRAM:</strong> Access TR 1개와 커패시터 1개로 초고집적을 달성하지만, 접합 누설로 전하가 빠지므로 수십 ms마다 <strong>Refresh</strong>가 필요하다.</li>
               <li class="bullet-item accent-pos"><strong>NAND Flash (비휘발성):</strong> 얇은 Tunnel Oxide를 통해 <strong>Fowler-Nordheim Tunneling</strong>으로 전자를 가두어 MOSFET의 <span class="term-e">V_T를 이동</span>시켜 0/1을 영구 저장한다.</li>
-              <li class="bullet-item accent-hole"><strong>3D V-NAND 확장:</strong> 전하량을 8~16단계(TLC/QLC)로 세분화하고 수직으로 200~300단 이상 쌓아 테라바이트 SSD를 구현한다.</li>
+              <li class="bullet-item accent-hole"><strong>3D V-NAND 확장:</strong> 전하량을 8~16단계(TLC/QLC)로 세분화하고 수직으로 300~400단 이상 쌓아 테라바이트 SSD를 구현한다.</li>
             </ul>
           </div>
           <div class="note-pad"><span class="note-pad-title">Study Notes</span></div>
@@ -779,7 +779,7 @@
     },
     tutor: {
       intuition:
-        '박하민 교수님이 삼성전자에서 연구·개발하신 3D V-NAND Flash의 핵심 원리가 바로 이 한 장입니다! 전자를 게이트 속 트랩층에 가두면(Program) 음전하 반발력 때문에 채널을 켜기 어려워져 $V_T$가 오른쪽으로 이동합니다.',
+        '현대 SSD의 핵심인 3D V-NAND Flash의 동작 원리가 바로 이 한 장에 집약되어 있습니다! 전자를 게이트 속 트랩층에 가두면(Program) 음전하 반발력 때문에 채널을 켜기 어려워져 $V_T$가 오른쪽으로 이동합니다.',
       pitfalls: [
         '<strong>"Flash 메모리는 왜 쓰기/지우기 수명(Endurance)에 한계가 있나요?"</strong> → 높은 전압으로 Tunnel Oxide를 수천~수만 번 뚫고 전자를 통과시키면 산화막 내부에 결함이 쌓여 전하 보존력(Retention)이 떨어지기 때문입니다.',
       ],

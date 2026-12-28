@@ -33,7 +33,7 @@
     svg += text(536, 138, 'Nd = 10¹⁶ cm⁻³', { 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 10.5, 'font-weight': 700 });
 
     svg += doubleArrowH(210, 456, 202, 'var(--color-fermi)', 's51e');
-    svg += text(333, 222, 'W ≈ xₙ ≈ 0.33 μm  (xₚ ≈ 0.0033 μm = 3.3 nm!)', { 'text-anchor': 'middle', fill: 'var(--color-fermi)', 'font-size': 11, 'font-weight': 800 });
+    svg += text(333, 222, 'W ≈ 0.326 μm, xₙ ≈ 0.323 μm  (xₚ ≈ 0.0032 μm = 3.2 nm!)', { 'text-anchor': 'middle', fill: 'var(--color-fermi)', 'font-size': 10.6, 'font-weight': 800 });
 
     // Key constants & unit-trap warning card
     svg += el('rect', { x: 34, y: 248, width: 592, height: 160, rx: 8, fill: 'var(--color-bg-svg)', stroke: 'var(--border-subtle)', 'stroke-width': 1 });

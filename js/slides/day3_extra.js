@@ -480,7 +480,7 @@
 
     // === LEFT PANEL: 3D Vertical Channel (V-NAND) Cylinder Stack ===
     svg += el('rect', { x: 10, y: 10, width: 314, height: 416, rx: 9, fill: 'var(--color-svg-panel)', stroke: 'var(--border-subtle)', 'stroke-width': 1 });
-    svg += text(20, 29, '(a) 3D V-NAND 수직 적층 구조 (280~300단+)', { fill: 'var(--color-text-sub)', 'font-size': 10.6, 'font-weight': 800 });
+    svg += text(20, 29, '(a) 3D V-NAND 수직 적층 구조 (300~400단+)', { fill: 'var(--color-text-sub)', 'font-size': 10.6, 'font-weight': 800 });
 
     // Vertical Macaroni Poly-Si Channel Pillar in center (x=136..196)
     svg += el('rect', { x: 146, y: 66, width: 40, height: 266, fill: 'var(--color-electron-soft)', stroke: 'var(--color-electron)', 'stroke-width': 1.8 });
@@ -549,7 +549,7 @@
     chapter: 'Ch. 9 Deep Dive (3D V-NAND)',
     shortCode: '9-2B',
     title: '3D V-NAND Flash 구조 & 신뢰성 심화',
-    subtitle: '박하민 교수님 전공 분야 · Charge-Trap · TLC · Retention/Endurance',
+    subtitle: 'Charge-Trap (CTF) · 3D GAA 수직 채널 · TLC · Retention/Endurance',
     render() {
       return `
         <div class="slide-head">
@@ -557,7 +557,7 @@
             <span class="slide-id-badge">9-2B</span>
             <h1 class="slide-title">3D V-NAND Flash: 수직 적층 · TLC · 신뢰성</h1>
           </div>
-          <span class="slide-subtitle">Ch. 9 Advanced · 최신 280~300단+ 3D V-NAND 원리 직결</span>
+          <span class="slide-subtitle">Ch. 9 Advanced · 최신 9~10세대 3D V-NAND (300~400단+) 원리 직결</span>
         </div>
         <div class="slide-body">
           <div class="visual-col">
@@ -580,7 +580,7 @@
             </div>
             <ul class="bullet-list">
               <li class="bullet-item accent-fermi"><strong>CTF (Charge Trap Flash):</strong> 도체 Floating Gate 대신 절연체 <span class="term-f">Si₃N₄</span> 트랩층에 전자를 국소 포획해 결함 1개에 전하가 다 빠져나가는 문제를 해결했다.</li>
-              <li class="bullet-item"><strong>3D 수직 적층 (V-NAND):</strong> 원통형 Poly-Si 채널을 수직으로 뚫고 최신 세대 기준 <strong>280~300단 이상</strong> Wordline이 <strong>GAA 형태</strong>로 감싸 셀 간 간섭을 줄이고 용량을 극대화한다.</li>
+              <li class="bullet-item"><strong>3D 수직 적층 (V-NAND):</strong> 원통형 Poly-Si 채널을 수직으로 뚫고 최신 9~10세대 기준 <strong>300~400단 이상</strong> Wordline이 <strong>GAA 형태</strong>로 감싸 셀 간 간섭을 줄이고 용량을 극대화한다.</li>
               <li class="bullet-item accent-pos"><strong>멀티비트 (TLC/QLC):</strong> 주입 전하량을 세밀하게 조절해 <span class="math" data-tex="V_T"></span> 분포를 8~16개 구간으로 나누어 1셀에 3~4비트를 저장한다.</li>
               <li class="bullet-item accent-hole"><strong>신뢰성 Trade-off:</strong> P/E 반복(<strong>Endurance</strong>)으로 Tunnel Oxide 결함이 쌓이면 전하 보존(<strong>Retention</strong>)이 저하되므로 얇지만 튼튼한 산화막 공정이 핵심이다.</li>
             </ul>
@@ -590,7 +590,7 @@
       `;
     },
     tutor: {
-      intuition: '박하민 교수님이 삼성전자에서 연구·개발하신 분야(당시 V8 236단, 현재는 9~10세대 280~300단 이상으로 진화!)가 바로 이 3D V-NAND입니다. 학부 물리전자에서 배운 Quantum Tunneling + MOS V_T 공식이 현업 최첨단 SSD에 그대로 쓰입니다.',
+      intuition: '최신 9~10세대(300~400단+) 3D V-NAND의 핵심 원리는 결국 학부 물리전자에서 배운 Quantum Tunneling(Ch. 2)과 MOS 문턱전압 $V_T$ 제어(Ch. 6)가 수직으로 결합된 구조입니다.',
       pitfalls: ['<strong>왜 Floating Gate(도체)에서 Charge Trap(절연체 Si₃N₄)으로 바꿨나요?</strong> → 도체는 산화막에 핀홀(구멍)이 하나만 뚫려도 저장된 전자가 한꺼번에 다 새어 버리지만, 절연체 트랩은 국소 전하만 빠져 신뢰성이 훨씬 높습니다.'],
       qa: [{ q: 'Q. SLC(1-bit)보다 QLC(4-bit, 16상태) SSD가 가격은 싸지만 수명과 속도가 불리한 이유는?', a: '같은 V_T 전압 범위 안에 16개 분포를 빽빽하게 끼워 넣어야 하므로, 아주 작은 전하 누설이나 노이즈에도 인접 상태와 겹쳐 오류가 나기 쉬워 정밀 쓰기와 강한 ECC가 필요하기 때문입니다.' }],
     },

@@ -114,8 +114,19 @@
     svg += text(21, yBandTop + 42, 'E', { fill: 'var(--color-axis)', 'font-size': 11.5, 'font-weight': 800 });
 
     // Region tags p-type / n-type positioned cleanly right of title (zero overlap!)
-    svg += badge(282, yBandTop + 14, `p-type (Na=${(Na / 1e16).toFixed(1)}×10¹⁶)`, 'var(--color-hole-soft)', 'var(--color-hole)', { w: 138, h: 17, fontSize: 9.8 });
-    svg += badge(548, yBandTop + 14, `n-type (Nd=${(Nd / 1e16).toFixed(1)}×10¹⁶)`, 'var(--color-electron-soft)', 'var(--color-electron)', { w: 138, h: 17, fontSize: 9.8 });
+    const supDigits = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    const fmtDoping = (val) => {
+      let exp = Math.floor(Math.log10(val));
+      let mant = val / Math.pow(10, exp);
+      if (Number(mant.toFixed(1)) >= 10) {
+        mant = 1.0;
+        exp += 1;
+      }
+      const expStr = String(exp).split('').map((c) => supDigits[c] || c).join('');
+      return `${mant.toFixed(1)}×10${expStr}`;
+    };
+    svg += badge(282, yBandTop + 14, `p-type (Na=${fmtDoping(Na)})`, 'var(--color-hole-soft)', 'var(--color-hole)', { w: 138, h: 17, fontSize: 9.8 });
+    svg += badge(548, yBandTop + 14, `n-type (Nd=${fmtDoping(Nd)})`, 'var(--color-electron-soft)', 'var(--color-electron)', { w: 138, h: 17, fontSize: 9.8 });
 
     // Flat Fermi level yEF
     const yEF = 164;

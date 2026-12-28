@@ -5140,8 +5140,19 @@ html, body {
     svg += text(21, yBandTop + 42, 'E', { fill: 'var(--color-axis)', 'font-size': 11.5, 'font-weight': 800 });
 
     // Region tags p-type / n-type positioned cleanly right of title (zero overlap!)
-    svg += badge(282, yBandTop + 14, `p-type (Na=${(Na / 1e16).toFixed(1)}×10¹⁶)`, 'var(--color-hole-soft)', 'var(--color-hole)', { w: 138, h: 17, fontSize: 9.8 });
-    svg += badge(548, yBandTop + 14, `n-type (Nd=${(Nd / 1e16).toFixed(1)}×10¹⁶)`, 'var(--color-electron-soft)', 'var(--color-electron)', { w: 138, h: 17, fontSize: 9.8 });
+    const supDigits = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    const fmtDoping = (val) => {
+      let exp = Math.floor(Math.log10(val));
+      let mant = val / Math.pow(10, exp);
+      if (Number(mant.toFixed(1)) >= 10) {
+        mant = 1.0;
+        exp += 1;
+      }
+      const expStr = String(exp).split('').map((c) => supDigits[c] || c).join('');
+      return `${mant.toFixed(1)}×10${expStr}`;
+    };
+    svg += badge(282, yBandTop + 14, `p-type (Na=${fmtDoping(Na)})`, 'var(--color-hole-soft)', 'var(--color-hole)', { w: 138, h: 17, fontSize: 9.8 });
+    svg += badge(548, yBandTop + 14, `n-type (Nd=${fmtDoping(Nd)})`, 'var(--color-electron-soft)', 'var(--color-electron)', { w: 138, h: 17, fontSize: 9.8 });
 
     // Flat Fermi level yEF
     const yEF = 164;
@@ -7103,7 +7114,7 @@ html, body {
     svg += text(536, 138, 'Nd = 10¹⁶ cm⁻³', { 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 10.5, 'font-weight': 700 });
 
     svg += doubleArrowH(210, 456, 202, 'var(--color-fermi)', 's51e');
-    svg += text(333, 222, 'W ≈ xₙ ≈ 0.33 μm  (xₚ ≈ 0.0033 μm = 3.3 nm!)', { 'text-anchor': 'middle', fill: 'var(--color-fermi)', 'font-size': 11, 'font-weight': 800 });
+    svg += text(333, 222, 'W ≈ 0.326 μm, xₙ ≈ 0.323 μm  (xₚ ≈ 0.0032 μm = 3.2 nm!)', { 'text-anchor': 'middle', fill: 'var(--color-fermi)', 'font-size': 10.6, 'font-weight': 800 });
 
     // Key constants & unit-trap warning card
     svg += el('rect', { x: 34, y: 248, width: 592, height: 160, rx: 8, fill: 'var(--color-bg-svg)', stroke: 'var(--border-subtle)', 'stroke-width': 1 });
@@ -9440,7 +9451,7 @@ html, body {
     }
     svg += text(547, 200, isProg ? 'Program ("0"): 전자 주입 → V_T ↑' : 'Erase ("1"): 전자 방출 → V_T ↓', { 'text-anchor': 'middle', fill: isProg ? 'var(--color-electron)' : 'var(--color-positive)', 'font-size': 9.8, 'font-weight': 800 });
     svg += text(547, 224, '• 전원 꺼도 전하 유지 (10년+)', { 'text-anchor': 'middle', fill: 'var(--color-positive)', 'font-size': 9.5, 'font-weight': 700 });
-    svg += text(547, 248, '• 3D V-NAND (200~300단 적층)', { 'text-anchor': 'middle', fill: 'var(--color-text-sub)', 'font-size': 9.4, 'font-weight': 700 });
+    svg += text(547, 248, '• 3D V-NAND (300~400단+ 적층)', { 'text-anchor': 'middle', fill: 'var(--color-text-sub)', 'font-size': 9.4, 'font-weight': 700 });
 
     // === BOTTOM FULL-WIDTH PANEL: Flash V_T Shift Readout Curve (y=286..428) ===
     svg += el('rect', { x: 10, y: 286, width: 640, height: 142, rx: 9, fill: 'var(--color-svg-panel)', stroke: 'var(--border-subtle)', 'stroke-width': 1 });
@@ -9536,7 +9547,7 @@ html, body {
               <li class="bullet-item"><strong>6T SRAM:</strong> 2개의 CMOS 인버터를 맞물려(Latch) 전원이 켜진 동안 데이터를 초고속 유지하나, 6개 TR이 필요해 면적이 크다.</li>
               <li class="bullet-item accent-fermi"><strong>1T1C DRAM:</strong> Access TR 1개와 커패시터 1개로 초고집적을 달성하지만, 접합 누설로 전하가 빠지므로 수십 ms마다 <strong>Refresh</strong>가 필요하다.</li>
               <li class="bullet-item accent-pos"><strong>NAND Flash (비휘발성):</strong> 얇은 Tunnel Oxide를 통해 <strong>Fowler-Nordheim Tunneling</strong>으로 전자를 가두어 MOSFET의 <span class="term-e">V_T를 이동</span>시켜 0/1을 영구 저장한다.</li>
-              <li class="bullet-item accent-hole"><strong>3D V-NAND 확장:</strong> 전하량을 8~16단계(TLC/QLC)로 세분화하고 수직으로 200~300단 이상 쌓아 테라바이트 SSD를 구현한다.</li>
+              <li class="bullet-item accent-hole"><strong>3D V-NAND 확장:</strong> 전하량을 8~16단계(TLC/QLC)로 세분화하고 수직으로 300~400단 이상 쌓아 테라바이트 SSD를 구현한다.</li>
             </ul>
           </div>
           <div class="note-pad"><span class="note-pad-title">Study Notes</span></div>
@@ -9545,7 +9556,7 @@ html, body {
     },
     tutor: {
       intuition:
-        '박하민 교수님이 삼성전자에서 연구·개발하신 3D V-NAND Flash의 핵심 원리가 바로 이 한 장입니다! 전자를 게이트 속 트랩층에 가두면(Program) 음전하 반발력 때문에 채널을 켜기 어려워져 $V_T$가 오른쪽으로 이동합니다.',
+        '현대 SSD의 핵심인 3D V-NAND Flash의 동작 원리가 바로 이 한 장에 집약되어 있습니다! 전자를 게이트 속 트랩층에 가두면(Program) 음전하 반발력 때문에 채널을 켜기 어려워져 $V_T$가 오른쪽으로 이동합니다.',
       pitfalls: [
         '<strong>"Flash 메모리는 왜 쓰기/지우기 수명(Endurance)에 한계가 있나요?"</strong> → 높은 전압으로 Tunnel Oxide를 수천~수만 번 뚫고 전자를 통과시키면 산화막 내부에 결함이 쌓여 전하 보존력(Retention)이 떨어지기 때문입니다.',
       ],
@@ -10222,7 +10233,7 @@ html, body {
 
     // === LEFT PANEL: 3D Vertical Channel (V-NAND) Cylinder Stack ===
     svg += el('rect', { x: 10, y: 10, width: 314, height: 416, rx: 9, fill: 'var(--color-svg-panel)', stroke: 'var(--border-subtle)', 'stroke-width': 1 });
-    svg += text(20, 29, '(a) 3D V-NAND 수직 적층 구조 (280~300단+)', { fill: 'var(--color-text-sub)', 'font-size': 10.6, 'font-weight': 800 });
+    svg += text(20, 29, '(a) 3D V-NAND 수직 적층 구조 (300~400단+)', { fill: 'var(--color-text-sub)', 'font-size': 10.6, 'font-weight': 800 });
 
     // Vertical Macaroni Poly-Si Channel Pillar in center (x=136..196)
     svg += el('rect', { x: 146, y: 66, width: 40, height: 266, fill: 'var(--color-electron-soft)', stroke: 'var(--color-electron)', 'stroke-width': 1.8 });
@@ -10291,7 +10302,7 @@ html, body {
     chapter: 'Ch. 9 Deep Dive (3D V-NAND)',
     shortCode: '9-2B',
     title: '3D V-NAND Flash 구조 & 신뢰성 심화',
-    subtitle: '박하민 교수님 전공 분야 · Charge-Trap · TLC · Retention/Endurance',
+    subtitle: 'Charge-Trap (CTF) · 3D GAA 수직 채널 · TLC · Retention/Endurance',
     render() {
       return `
         <div class="slide-head">
@@ -10299,7 +10310,7 @@ html, body {
             <span class="slide-id-badge">9-2B</span>
             <h1 class="slide-title">3D V-NAND Flash: 수직 적층 · TLC · 신뢰성</h1>
           </div>
-          <span class="slide-subtitle">Ch. 9 Advanced · 최신 280~300단+ 3D V-NAND 원리 직결</span>
+          <span class="slide-subtitle">Ch. 9 Advanced · 최신 9~10세대 3D V-NAND (300~400단+) 원리 직결</span>
         </div>
         <div class="slide-body">
           <div class="visual-col">
@@ -10322,7 +10333,7 @@ html, body {
             </div>
             <ul class="bullet-list">
               <li class="bullet-item accent-fermi"><strong>CTF (Charge Trap Flash):</strong> 도체 Floating Gate 대신 절연체 <span class="term-f">Si₃N₄</span> 트랩층에 전자를 국소 포획해 결함 1개에 전하가 다 빠져나가는 문제를 해결했다.</li>
-              <li class="bullet-item"><strong>3D 수직 적층 (V-NAND):</strong> 원통형 Poly-Si 채널을 수직으로 뚫고 최신 세대 기준 <strong>280~300단 이상</strong> Wordline이 <strong>GAA 형태</strong>로 감싸 셀 간 간섭을 줄이고 용량을 극대화한다.</li>
+              <li class="bullet-item"><strong>3D 수직 적층 (V-NAND):</strong> 원통형 Poly-Si 채널을 수직으로 뚫고 최신 9~10세대 기준 <strong>300~400단 이상</strong> Wordline이 <strong>GAA 형태</strong>로 감싸 셀 간 간섭을 줄이고 용량을 극대화한다.</li>
               <li class="bullet-item accent-pos"><strong>멀티비트 (TLC/QLC):</strong> 주입 전하량을 세밀하게 조절해 <span class="math" data-tex="V_T"></span> 분포를 8~16개 구간으로 나누어 1셀에 3~4비트를 저장한다.</li>
               <li class="bullet-item accent-hole"><strong>신뢰성 Trade-off:</strong> P/E 반복(<strong>Endurance</strong>)으로 Tunnel Oxide 결함이 쌓이면 전하 보존(<strong>Retention</strong>)이 저하되므로 얇지만 튼튼한 산화막 공정이 핵심이다.</li>
             </ul>
@@ -10332,7 +10343,7 @@ html, body {
       `;
     },
     tutor: {
-      intuition: '박하민 교수님이 삼성전자에서 연구·개발하신 분야(당시 V8 236단, 현재는 9~10세대 280~300단 이상으로 진화!)가 바로 이 3D V-NAND입니다. 학부 물리전자에서 배운 Quantum Tunneling + MOS V_T 공식이 현업 최첨단 SSD에 그대로 쓰입니다.',
+      intuition: '최신 9~10세대(300~400단+) 3D V-NAND의 핵심 원리는 결국 학부 물리전자에서 배운 Quantum Tunneling(Ch. 2)과 MOS 문턱전압 $V_T$ 제어(Ch. 6)가 수직으로 결합된 구조입니다.',
       pitfalls: ['<strong>왜 Floating Gate(도체)에서 Charge Trap(절연체 Si₃N₄)으로 바꿨나요?</strong> → 도체는 산화막에 핀홀(구멍)이 하나만 뚫려도 저장된 전자가 한꺼번에 다 새어 버리지만, 절연체 트랩은 국소 전하만 빠져 신뢰성이 훨씬 높습니다.'],
       qa: [{ q: 'Q. SLC(1-bit)보다 QLC(4-bit, 16상태) SSD가 가격은 싸지만 수명과 속도가 불리한 이유는?', a: '같은 V_T 전압 범위 안에 16개 분포를 빽빽하게 끼워 넣어야 하므로, 아주 작은 전하 누설이나 노이즈에도 인접 상태와 겹쳐 오류가 나기 쉬워 정밀 쓰기와 강한 ECC가 필요하기 때문입니다.' }],
     },
