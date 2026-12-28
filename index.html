@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-notes="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>물리전자 3일 완성 부트캠프 (50 Slides · Streetman 7th + 박하민 강의)</title>
+
+  <!-- KaTeX via CDN (graceful offline fallback included in engine.js) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- Webfonts with instant clean system fallbacks for offline file:// use -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="btn-menu" class="icon-btn" type="button" aria-label="전체 목차 열기" title="50장 목차 (M)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="15" y2="18"></line>
+          </svg>
+          <span class="btn-label">목차</span>
+        </button>
+
+        <!-- Day Quick-Switch Pills (Desktop) -->
+        <div class="day-pills desktop-only" role="navigation" aria-label="3일 일정 바로가기">
+          <button type="button" class="day-pill" data-day-jump="1">Day 1</button>
+          <button type="button" class="day-pill" data-day-jump="2">Day 2</button>
+          <button type="button" class="day-pill" data-day-jump="3">Day 3</button>
+        </div>
+
+        <div class="brand-crumb">
+          <span id="topbar-chapter" class="brand-chapter">Cover</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-cheatsheet" class="pill-btn" type="button" title="핵심 상수 & 기초 공식 치트시트 (C)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>상수·공식</span>
+        </button>
+
+        <button id="btn-tutor" class="pill-btn" type="button" aria-pressed="false" title="튜터링 가이드 패널 토글 (T)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>튜터 노트</span>
+        </button>
+
+        <button id="btn-notes" class="pill-btn desktop-only" type="button" aria-pressed="false" title="필기 여백 모드 (White Academic)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>필기 모드</span>
+        </button>
+
+        <button id="btn-print" class="icon-btn desktop-only" type="button" aria-label="PDF 인쇄" title="White Academic PDF 인쇄">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+
+        <button id="btn-theme" class="theme-toggle-btn" type="button" aria-label="테마 전환 (Dark / White Academic)" title="Dark Modern / White Academic 전환">
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span id="theme-label" class="theme-label">White</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Slide Stage -->
+    <main id="stage" class="stage" role="main">
+      <article id="slide-canvas" class="slide-canvas" aria-live="polite"></article>
+    </main>
+
+    <!-- Print-only All-Slides Container -->
+    <section id="print-deck" class="print-deck" aria-hidden="true"></section>
+
+    <!-- Desktop Footer Navigation & Progress -->
+    <footer class="footer-nav" role="contentinfo">
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span id="prototype-badge" class="proto-badge">3-Day Boot Camp · 50 Slides</span>
+          <span class="kbd-hint desktop-only"><kbd>←</kbd> <kbd>→</kbd> / <kbd>Space</kbd> 이동 · <kbd>C</kbd> 치트시트 · <kbd>T</kbd> 튜터 노트 · <kbd>M</kbd> 목차</span>
+        </div>
+        <div class="footer-controls">
+          <button id="btn-prev" class="nav-btn" type="button" aria-label="이전 슬라이드">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>이전</span>
+          </button>
+          <span id="slide-counter" class="slide-counter">1 / 50</span>
+          <button id="btn-next" class="nav-btn nav-btn-primary" type="button" aria-label="다음 슬라이드">
+            <span>다음</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Thumb-Friendly Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="모바일 슬라이드 탐색">
+      <button id="m-btn-prev" class="m-nav-btn" type="button" aria-label="이전 슬라이드">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>이전</span>
+      </button>
+      <button id="m-btn-menu" class="m-nav-center" type="button" aria-label="목차 열기">
+        <span id="m-slide-code" class="m-slide-code">0</span>
+        <span id="m-slide-counter" class="m-slide-sub">1 / 50</span>
+      </button>
+      <button id="m-btn-notes" class="m-nav-btn" type="button" aria-label="필기 모드">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>필기</span>
+      </button>
+      <button id="m-btn-next" class="m-nav-btn m-nav-primary" type="button" aria-label="다음 슬라이드">
+        <span>다음</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Chapter Jump Drawer -->
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="chapter-drawer" class="drawer" aria-label="3일 완성 50장 커리큘럼 목차" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2>3-Day Curriculum (50 Slides)</h2>
+        <p class="drawer-sub">Day 1(16) · Day 2(18) · Day 3(16)</p>
+      </div>
+      <button id="btn-close-drawer" class="icon-btn" type="button" aria-label="목차 닫기">✕</button>
+    </div>
+    <div id="drawer-list" class="drawer-list"></div>
+  </aside>
+
+  <!-- Tutor Guide Drawer -->
+  <aside id="tutor-drawer" class="drawer drawer-right" aria-label="튜터링 가이드 노트" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2>튜터링 가이드 (Tutor Notes)</h2>
+        <p id="tutor-slide-ref" class="drawer-sub">직관 비유 · 자주 틀리는 포인트 · 확인 질문</p>
+      </div>
+      <button id="btn-close-tutor" class="icon-btn" type="button" aria-label="튜터 노트 닫기">✕</button>
+    </div>
+    <div id="tutor-content" class="tutor-content"></div>
+  </aside>
+
+  <!-- Cheat Sheet Modal -->
+  <div id="cheatsheet-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cs-title" hidden>
+    <div class="modal-card modal-cheatsheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="cs-title">복학생용 물리전자 핵심 상수 &amp; 기초 공식</h2>
+          <p class="modal-sub">Si (300 K) 기준 필수 값 · 빠른 리마인더</p>
+        </div>
+        <button id="btn-close-cs" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="cheatsheet-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Expand Diagram Modal -->
+  <div id="diagram-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dm-title" hidden>
+    <div class="modal-card modal-diagram">
+      <div class="modal-header">
+        <div>
+          <h2 id="dm-title">다이어그램 상세 보기</h2>
+          <p class="modal-sub">확대 버튼으로 세부 라벨 확인</p>
+        </div>
+        <div class="dm-actions">
+          <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="축소">−</button>
+          <span id="zoom-readout" class="zoom-readout">100%</span>
+          <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="확대">+</button>
+          <button id="btn-close-dm" class="icon-btn" type="button" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div id="dm-viewport" class="dm-viewport">
+        <div id="dm-stage" class="dm-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular ES6 Scripts (classic defer loading for 100% file:// + HTTP + Single-File compatibility) -->
+  <script defer src="js/svg-helpers.js"></script>
+  <script defer src="js/cheatsheet.js"></script>
+  <script defer src="js/slides/cover.js"></script>
+  <script defer src="js/slides/ch1_2.js"></script>
+  <script defer src="js/slides/ch3_4.js"></script>
+  <script defer src="js/slides/day1_extra.js"></script>
+  <script defer src="js/slides/ch5.js"></script>
+  <script defer src="js/slides/ch6.js"></script>
+  <script defer src="js/slides/day2_extra.js"></script>
+  <script defer src="js/slides/ch7.js"></script>
+  <script defer src="js/slides/ch8_10.js"></script>
+  <script defer src="js/slides/day3_extra.js"></script>
+  <script defer src="js/engine.js"></script>
+</body>
+</html>
